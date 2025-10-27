@@ -1,0 +1,12 @@
+// server/models/Task.js
+const mongoose = require("mongoose");
+
+const taskSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  category: { type: String, default: "General" },
+  completed: { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now },
+  deleted: { type: Boolean, default: false },
+});
+
+module.exports = mongoose.model("Task", taskSchema);
